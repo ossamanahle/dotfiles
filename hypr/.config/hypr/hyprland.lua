@@ -15,6 +15,14 @@ hl.monitor({
     scale    = "1",
 })
 
+-- TV
+-- hl.monitor({
+--     output   = "HDMI-A-2",
+--     mode     = "1920x1080@60",
+--     position = "2560x0",
+--     scale    = "1",
+-- })
+
 -- Programs
 
 local terminal    = "ghostty"
