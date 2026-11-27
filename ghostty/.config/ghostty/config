@@ -27,30 +27,30 @@ shell-integration-features = no-cursor
 custom-shader = shaders/fade-unfocused-cursor.glsl
 custom-shader-animation = false
 
-# Gruvbox Material Dark
+# Gruvbox (classic) — matches the terminal colors that gruvbox.nvim sets in nvim
 background = #282828
-foreground = #d4be98
+foreground = #ebdbb2
 cursor-color = #a89984
 cursor-text = #282828
 selection-background = #d4be98
 selection-foreground = #282828
 
-palette = 0=#665c54
-palette = 1=#ea6962
-palette = 2=#a9b665
-palette = 3=#e78a4e
-palette = 4=#7daea3
-palette = 5=#d3869b
-palette = 6=#89b482
-palette = 7=#d4be98
+palette = 0=#282828
+palette = 1=#cc241d
+palette = 2=#98971a
+palette = 3=#d79921
+palette = 4=#458588
+palette = 5=#b16286
+palette = 6=#689d6a
+palette = 7=#a89984
 palette = 8=#928374
-palette = 9=#ea6962
-palette = 10=#a9b665
-palette = 11=#d8a657
-palette = 12=#7daea3
+palette = 9=#fb4934
+palette = 10=#b8bb26
+palette = 11=#fabd2f
+palette = 12=#83a598
 palette = 13=#d3869b
-palette = 14=#89b482
-palette = 15=#d4be98
+palette = 14=#8ec07c
+palette = 15=#ebdbb2
 
 # Shift+Enter = newline in Claude Code / pi
 keybind = shift+enter=text:\x1b\r
