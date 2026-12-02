@@ -1,3 +1,6 @@
+# UTF-8 fallback (containers/minimal images with no locale set; no-op elsewhere)
+[[ -z "$LANG" && -z "$LC_ALL" ]] && export LANG=C.UTF-8
+
 # History
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
