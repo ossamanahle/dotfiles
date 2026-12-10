@@ -28,8 +28,8 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 setopt COMPLETE_IN_WORD
 
 # Vi mode
-bindkey -v
-export KEYTIMEOUT=1  # no Esc lag
+# bindkey -v
+# export KEYTIMEOUT=1  # no Esc lag
 
 # Disable arrow keys (bindkey -r would leak Esc+A into vicmd)
 for _k in '^[[A' '^[[B' '^[[C' '^[[D'; do
@@ -52,9 +52,10 @@ bindkey -M viins '^E' end-of-line
 bindkey -M viins '^W' backward-kill-word
 bindkey -M viins '^U' backward-kill-line
 
-# v in normal mode edits the command in nvim
+# Ctrl+X Ctrl+E (or v in vi normal mode) edits the command in $EDITOR
 autoload -Uz edit-command-line
 zle -N edit-command-line
+bindkey '\e' edit-command-line
 bindkey -M vicmd 'v' edit-command-line
 
 # Cursor shape per mode (underline = insert, block = normal)
@@ -81,6 +82,8 @@ export MANPAGER='nvim +Man!'
 export GOROOT=/usr/local/go
 export GOPATH=$HOME/go
 export GPG_TTY=$(tty)
+export EDITOR='nvim' 
+export VISUAL='nvim' 
 
 export PATH="$HOME/.local/bin:$GOPATH/bin:$GOROOT/bin:$PATH"
 
