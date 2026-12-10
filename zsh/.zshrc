@@ -32,11 +32,12 @@ setopt COMPLETE_IN_WORD
 # export KEYTIMEOUT=1  # no Esc lag
 
 # Disable arrow keys (bindkey -r would leak Esc+A into vicmd)
-for _k in '^[[A' '^[[B' '^[[C' '^[[D'; do
-  bindkey -M viins "$_k" undefined-key
-  bindkey -M vicmd "$_k" undefined-key
+for _k in '^[[A' '^[[B' '^[[C' '^[[D' '^[OA' '^[OB' '^[OC' '^[OD'; do
+  for _m in emacs viins vicmd; do
+    bindkey -M $_m "$_k" undefined-key
+  done
 done
-unset _k
+unset _k _m
 
 for _m in viins vicmd; do
   bindkey -M $_m '^[[H' beginning-of-line
@@ -52,10 +53,10 @@ bindkey -M viins '^E' end-of-line
 bindkey -M viins '^W' backward-kill-word
 bindkey -M viins '^U' backward-kill-line
 
-# Ctrl+X Ctrl+E (or v in vi normal mode) edits the command in $EDITOR
+# Ctrl+A (or v in vi normal mode) edits the command in $EDITOR
 autoload -Uz edit-command-line
 zle -N edit-command-line
-bindkey '\e' edit-command-line
+bindkey '^A' edit-command-line
 bindkey -M vicmd 'v' edit-command-line
 
 # Cursor shape per mode (underline = insert, block = normal)
@@ -113,8 +114,10 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bold'
 ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=default'
 
 # Shift+Tab accepts the suggestion
-bindkey -M viins '^[[Z' autosuggest-accept
-bindkey -M vicmd '^[[Z' autosuggest-accept
+for _m in emacs viins vicmd; do
+  bindkey -M $_m '^[[Z' autosuggest-accept
+done
+unset _m
 
 # Prompt
 eval "$(starship init zsh)"
