@@ -99,6 +99,15 @@ alias op='opencode'
 # setwall <image>
 setwall() { pkill swaybg; swaybg -i "$1" -m fill >/dev/null 2>&1 & disown; echo "$1" > ~/.cache/wallpaper; }
 
+# yazi change dir on exit "q"; "Q" doesn't change; use "y" instead of "yazi"
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+
 # Plugins
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
 
